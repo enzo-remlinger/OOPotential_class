@@ -97,3 +97,8 @@ class FlowField:
         self.U, self.V = np.gradient(self.PHI, dx, dy, edge_order=2)
         self.V, self.U = self.U, self.V  # np.gradient returns (d/dy, d/dx) — swap needed
         self.build_interpolator()
+
+    def step(self):
+        self.compute()
+        self.compute_velocity()
+        self.advect()
